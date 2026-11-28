@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-11-28 12:23 UTC",
+  "as_of": "2026-11-29 programming checkpoint",
   "organisation_inventory": {
     "url": "https://api.github.com/orgs/Infiltrator-Projects/repos",
     "organisation_repositories_observed": 125,
@@ -797,29 +797,29 @@
       "repository": "Filesystem-BFS",
       "filesystem": "BFS",
       "url": "https://github.com/Infiltrator-Projects/Filesystem-BFS",
-      "main_sha": "fa635c028025c86aab20ced4fe686346ecc2e112",
+      "main_sha": "cc7586ad752567765512c0d6ed53a61c1106bd39",
       "latest_qualified_commit": "9ba7a3ceaa06fc93b919a49595d3cb6f0527966a",
       "fully_qualified_repository_commit": null,
-      "format_scope": "SCO/UnixWare BFS and the provider journalled mutation profile",
-      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-BFS/blob/fa635c028025c86aab20ced4fe686346ecc2e112/MIGRATION_STATUS.md",
+      "format_scope": "SCO/UnixWare BFS with flat root namespace, contiguous inode extents, original foreign reserved padding and the provider redo profile.",
+      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-BFS/blob/cc7586ad752567765512c0d6ed53a61c1106bd39/docs/BFS-TECHNICAL-REFERENCE.md",
       "historical_implementation": "Bounded read/write, format and relocation",
       "common_v2": {
-        "provider_common_commit": null,
-        "source": "source provenance requires verification",
-        "canonical_header_blob": "90730b68a53ecf6a6e304c789501f29c17c728c7"
+        "provider_common_commit": "04a9e7c4bcf73475e30c2197a182eae9902e897f",
+        "source": "pinned Common source",
+        "canonical_header_blob": "61cf4f8ba0cbba13defdf55bf22a3fb85a4d74d2"
       },
       "native_requirements": {
         "102": "Update contiguous inode extents on foreign SCO media with cold recovery."
       },
       "status": {
         "Q": ["101"],
-        "M": ["22", "60"],
-        "P": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "21", "44", "46", "47", "48", "49", "59", "90", "94", "97"],
-        "I": ["43", "84", "98", "99"],
+        "M": [],
+        "P": ["94"],
+        "I": ["01", "02", "03", "04", "05", "06", "07", "09", "10", "11", "13", "15", "17", "18", "19", "21", "22", "25", "26", "27", "30", "42", "43", "44", "45", "46", "47", "48", "49", "51", "52", "53", "54", "55", "58", "59", "60", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "97", "98", "99", "102"],
         "F": [],
         "B": [],
-        "U": ["19", "20", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "45", "50", "51", "52", "53", "54", "55", "56", "57", "58", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "85", "86", "87", "88", "89", "91", "92", "93", "95", "96", "100", "102"],
-        "N/A": []
+        "U": ["95", "96", "100"],
+        "N/A": ["08", "12", "14", "16", "20", "23", "24", "28", "29", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "50", "56", "57", "61", "74", "75"]
       },
       "qualification_evidence": [
         {
@@ -829,7 +829,13 @@
           "result": "Downloaded DEB SHA-256 matched GitHub. Production CORE.PROBE rejected the private blank image at both sector sizes. bfs sector=512 result=2 variant=0 reads=1 violations=0 outstanding=0 | bfs sector=4096 result=2 variant=0 reads=1 violations=0 outstanding=0"
         }
       ],
-      "inapplicability": [],
+      "inapplicability": [
+        {
+          "features": ["08", "12", "14", "16", "20", "23", "24", "28", "29", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "50", "56", "57", "61", "74", "75"],
+          "basis": "Native BFS is a flat, contiguous boot filesystem. It defines no subdirectories, Unicode conversion, birth time, separate attribute flags, ACLs, xattrs, symbolic links, streams, sparse extents, compression, encryption, quotas, snapshots, subvolumes, CoW, deduplication, replication, recursive namespace relocation, bad-block map, garbage collector or redundant metadata. Its inclusive 32-bit end-byte field bounds both files and volumes to 4 GiB.",
+          "source": "https://github.com/Infiltrator-Projects/Filesystem-BFS/blob/cc7586ad752567765512c0d6ed53a61c1106bd39/docs/BFS-TECHNICAL-REFERENCE.md"
+        }
+      ],
       "dependencies": [],
       "latest_qualification_workflows": [
         {
@@ -883,25 +889,25 @@
         "index": "https://infiltrator-projects.github.io/Infiltrator-Repository/dists/beta/main/binary-amd64/Packages.gz",
         "filename": "pool/main/infiltrator-filesystem-bfs_0.1.2_amd64.deb"
       },
-      "open_native_area": "Unmodified SCO media and end-of-file extent relocation",
-      "next_native_work": "Implement recoverable writes and relocation on ordinary foreign BFS volumes without requiring the provider journal marker.",
+      "open_native_area": "Implementation complete — testing pending.",
+      "next_native_work": "Exercise the pushed provider against foreign media, interruption boundaries, larger host sectors and installer/BOOT paths during the testing phase.",
       "latest_source_change": {
-        "sha": "6d5ae312423191df22b00cab7b5ca3bc12084b4a",
-        "description": "Build exact freestanding payload and embed it in the single hosted V2 carrier [skip ci]",
-        "url": "https://github.com/Infiltrator-Projects/Filesystem-BFS/commit/6d5ae312423191df22b00cab7b5ca3bc12084b4a"
+        "sha": "cc7586ad752567765512c0d6ed53a61c1106bd39",
+        "description": "Repair exact BFS manual PDF payloads",
+        "url": "https://github.com/Infiltrator-Projects/Filesystem-BFS/commit/cc7586ad752567765512c0d6ed53a61c1106bd39"
       },
       "published_probe": {
         "format_id": "bfs",
         "image_bytes": 1073741824
       },
       "hosted_group_masks_at_main": [
-        0,
-        0,
-        555,
-        31,
-        0,
-        0,
+        63,
+        79,
         1023,
+        895,
+        0,
+        0,
+        31,
         1,
         1
       ],
@@ -909,16 +915,23 @@
       "measurement": {
         "counts": {
           "Q": 1,
-          "M": 2,
-          "P": 28,
-          "I": 4,
+          "M": 0,
+          "P": 1,
+          "I": 71,
           "F": 0,
           "B": 0,
-          "U": 67,
-          "N/A": 0
+          "U": 3,
+          "N/A": 26
         },
-        "applicable": 102,
-        "completion_percent": 0.9804
+        "applicable": 76,
+        "completion_percent": 1.3158
+      },
+      "programming": {
+        "status": "Implementation complete — testing pending",
+        "sha": "cc7586ad752567765512c0d6ed53a61c1106bd39",
+        "date": "2026-11-29",
+        "common_sha": "04a9e7c4bcf73475e30c2197a182eae9902e897f",
+        "scope": "Native foreign and provider-formatted BFS operations, canonical handles and metadata, multi-volume sessions, recoverable mutation, formatting, resizing, allocation, trim and lossless full-volume compaction."
       }
     },
     {
@@ -6431,22 +6444,22 @@
     "incomplete": 45,
     "blocked_repositories": 2,
     "awaiting_verification": 45,
-    "applicable": 4538,
+    "applicable": 4512,
     "counts": {
       "Q": 102,
-      "M": 589,
-      "P": 784,
-      "I": 171,
+      "M": 587,
+      "P": 757,
+      "I": 238,
       "F": 0,
       "B": 10,
-      "U": 2882,
-      "N/A": 53
+      "U": 2818,
+      "N/A": 79
     },
     "repository_completion_percent": 0.0,
-    "feature_completion_percent": 2.2477
+    "feature_completion_percent": 2.2606
   },
   "programming": {
-    "active_provider": "Filesystem-BFS",
+    "active_provider": "Filesystem-Btrfs",
     "phase": "Implementation",
     "testing_begins": "After every provider implementation is pushed."
   }
