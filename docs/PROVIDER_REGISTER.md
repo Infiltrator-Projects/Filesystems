@@ -4,6 +4,16 @@ GitHub inventory and release evidence checked 2026-11-28 12:23 UTC. Each filesys
 
 [Machine-readable feature register](../data/provider-register.json)
 
+## Provider programming
+
+**1 of 45 implementations complete.** Active provider: Filesystem-BFS.
+
+| Provider | Programming status | Pushed main commit |
+|---|---|---|
+| Filesystem-Swap | Implementation complete — testing pending | [9d3ecd0fc502](https://github.com/Infiltrator-Projects/Filesystem-Swap/commit/9d3ecd0fc5024c2f8138ae47672797c47f448fe4) |
+
+## Qualification at recorded revisions
+
 | Measurement | Result |
 |---|---:|
 | Total filesystem repositories | 45 |
@@ -11,15 +21,15 @@ GitHub inventory and release evidence checked 2026-11-28 12:23 UTC. Each filesys
 | Incomplete repositories | 45 |
 | Repositories with a blocked requirement | 2 |
 | Repositories awaiting verification | 45 |
-| Total applicable requirements | 4,542 |
+| Total applicable requirements | 4,538 |
 | Fully qualified requirements | 102 |
-| Missing requirements | 593 |
-| Partially implemented requirements | 797 |
-| Implemented, awaiting qualification requirements | 131 |
+| Missing requirements | 589 |
+| Partially implemented requirements | 784 |
+| Implemented, awaiting qualification requirements | 171 |
 | Failed qualification requirements | 0 |
 | Blocked requirements | 10 |
-| Unverified requirements | 2,909 |
-| Inapplicable requirements | 49 |
+| Unverified requirements | 2,882 |
+| Inapplicable requirements | 53 |
 | Repository completion | 0.00% |
 | Feature completion | 2.25% |
 
@@ -64,7 +74,7 @@ A repository earns completion when every applicable requirement has qualified. O
 | [ReiserFS](https://github.com/Infiltrator-Projects/Filesystem-ReiserFS) | [0eb5a11e](https://github.com/Infiltrator-Projects/Filesystem-ReiserFS/commit/0eb5a11e5581e3d019274c17c250e043e080fdd3) | [v0.1.0](https://github.com/Infiltrator-Projects/Filesystem-ReiserFS/releases/tag/v0.1.0) | 3 / 102 | 19 | 12 | 2 | 0 | 0 | 66 | 0 | 2.94% | absent from index |
 | [SFS](https://github.com/Infiltrator-Projects/Filesystem-SFS) | [2b6e79f3](https://github.com/Infiltrator-Projects/Filesystem-SFS/commit/2b6e79f3e41c667aae45b4ad73700c857b720b32) | [v1.0.17](https://github.com/Infiltrator-Projects/Filesystem-SFS/releases/tag/v1.0.17) | 1 / 102 | 16 | 14 | 6 | 0 | 0 | 65 | 0 | 0.98% | exact digest |
 | [SFS2](https://github.com/Infiltrator-Projects/Filesystem-SFS2) | [a45e4816](https://github.com/Infiltrator-Projects/Filesystem-SFS2/commit/a45e4816b2d52c946a013ea2fcda3fb3103f70e0) | [v0.1.14](https://github.com/Infiltrator-Projects/Filesystem-SFS2/releases/tag/v0.1.14) | 2 / 102 | 16 | 14 | 4 | 0 | 0 | 66 | 0 | 1.96% | exact digest |
-| [Swap](https://github.com/Infiltrator-Projects/Filesystem-Swap) | [3fa81df3](https://github.com/Infiltrator-Projects/Filesystem-Swap/commit/3fa81df3c43cd23281f16c2be2f4b5b8f36b344b) | [v1.0.15](https://github.com/Infiltrator-Projects/Filesystem-Swap/releases/tag/v1.0.15) | 4 / 53 | 4 | 14 | 1 | 0 | 0 | 30 | 49 | 7.55% | different version or digest |
+| [Swap](https://github.com/Infiltrator-Projects/Filesystem-Swap) | [9d3ecd0f](https://github.com/Infiltrator-Projects/Filesystem-Swap/commit/9d3ecd0fc5024c2f8138ae47672797c47f448fe4) | [v1.0.15](https://github.com/Infiltrator-Projects/Filesystem-Swap/releases/tag/v1.0.15) | 4 / 49 | 0 | 1 | 41 | 0 | 0 | 3 | 53 | 8.16% | different version or digest |
 | [SysV](https://github.com/Infiltrator-Projects/Filesystem-SysV) | [f0f8d4c9](https://github.com/Infiltrator-Projects/Filesystem-SysV/commit/f0f8d4c9a28fe329b0f3a3999729aafb5dbc5096) | [v0.1.0](https://github.com/Infiltrator-Projects/Filesystem-SysV/releases/tag/v0.1.0) | 3 / 102 | 19 | 12 | 2 | 0 | 0 | 66 | 0 | 2.94% | absent from index |
 | [UDF](https://github.com/Infiltrator-Projects/Filesystem-UDF) | [3a14b208](https://github.com/Infiltrator-Projects/Filesystem-UDF/commit/3a14b208b53f4b498f6101249d654d1a85f8ee11) | [v0.1.0](https://github.com/Infiltrator-Projects/Filesystem-UDF/releases/tag/v0.1.0) | 3 / 102 | 19 | 17 | 2 | 0 | 0 | 61 | 0 | 2.94% | absent from index |
 | [UFS1](https://github.com/Infiltrator-Projects/Filesystem-UFS1) | [be395abb](https://github.com/Infiltrator-Projects/Filesystem-UFS1/commit/be395abb4a6c4163f3bd005fd2a64f7adba0a530) | [v1.0.27](https://github.com/Infiltrator-Projects/Filesystem-UFS1/releases/tag/v1.0.27) | 3 / 102 | 9 | 21 | 2 | 0 | 0 | 67 | 0 | 2.94% | different version or digest |
@@ -116,7 +126,7 @@ The feature IDs under each status in the JSON give the full remaining list. An i
 | [ReiserFS](https://github.com/Infiltrator-Projects/Filesystem-ReiserFS/blob/0eb5a11e5581e3d019274c17c250e043e080fdd3/MIGRATION_STATUS.md) | Clean ReiserFS 3.5/3.6 with supported modern superblock layout | Implement journal replay, historical layouts and native item/tree balancing with packed-tail integrity. |
 | [SFS](https://github.com/Infiltrator-Projects/Filesystem-SFS/blob/2b6e79f3e41c667aae45b4ad73700c857b720b32/MIGRATION_STATUS.md) | Amiga SFS0 root, object, bitmap and extent profiles | Implement transaction-backed object and extent mutation and verify root recovery across both copies. |
 | [SFS2](https://github.com/Infiltrator-Projects/Filesystem-SFS2/blob/a45e4816b2d52c946a013ea2fcda3fb3103f70e0/MIGRATION_STATUS.md) | Amiga SFS2 redundant roots and supported extent profiles | Implement recoverable SFS2 extent/allocation updates, qualify root failover and large independently produced images. |
-| [Swap](https://github.com/Infiltrator-Projects/Filesystem-Swap/blob/3fa81df3c43cd23281f16c2be2f4b5b8f36b344b/MIGRATION_STATUS.md) | Linux SWAPSPACE2 v1, five page sizes from 4 to 64 KiB, both header byte orders | Qualify the historic bitmap layout on genuine media and complete header/label, bad-page and interrupted-format coverage. |
+| [Swap](https://github.com/Infiltrator-Projects/Filesystem-Swap/blob/9d3ecd0fc5024c2f8138ae47672797c47f448fe4/docs/Swap-TECHNICAL-REFERENCE.md) | Linux SWAPSPACE2 v1 in both byte orders and SWAP-SPACE v0 with little-endian, BE32 and BE64 bitmaps, each across five page sizes. | Exercise the pushed provider against foreign media, interrupted operations and installer paths during the testing phase. |
 | [SysV](https://github.com/Infiltrator-Projects/Filesystem-SysV/blob/f0f8d4c9a28fe329b0f3a3999729aafb5dbc5096/MIGRATION_STATUS.md) | System V Release 2/4, both byte orders, 512/1024/2048-byte blocks | Extend foreign layout identification and implement recoverable chained free-list and inode updates. |
 | [UDF](https://github.com/Infiltrator-Projects/Filesystem-UDF/blob/3a14b208b53f4b498f6101249d654d1a85f8ee11/MIGRATION_STATUS.md) | ECMA-167/UDF, single type-1 physical partition and closed descriptors | Implement virtual, sparable and metadata maps, then qualify descriptor writes, integrity sequence transitions and recovery. |
 | [UFS1](https://github.com/Infiltrator-Projects/Filesystem-UFS1/blob/be395abb4a6c4163f3bd005fd2a64f7adba0a530/MIGRATION_STATUS.md) | BSD UFS1 with supported endian and cylinder-group layouts | Qualify alternate geometry and fragment updates, including independent interrupted relocation and cylinder-group reconciliation. |

@@ -75,6 +75,19 @@ def render(data):
             "The JSON records current source, historical evidence, reference media, dependencies and release hashes.", "",
             "[Machine-readable feature register](../data/provider-register.json)", "",
             "| Measurement | Result |", "|---|---:|"]
+    if "programming" in data:
+        active = data["programming"]["active_provider"]
+        completed = [r for r in data["repositories"]
+                     if r.get("programming", {}).get("status") == "Implementation complete — testing pending"]
+        rows[-2:] = ["## Provider programming", "",
+                     f"**{len(completed)} of {m['repositories']} implementations complete.** Active provider: {active}.",
+                     "", "| Provider | Programming status | Pushed main commit |", "|---|---|---|"]
+        for repo in completed:
+            entry = repo["programming"]
+            sha = entry["sha"]
+            rows.append(f"| {repo['repository']} | {entry['status']} | [{sha[:12]}]({repo['url']}/commit/{sha}) |")
+        rows.extend(["", "## Qualification at recorded revisions", "",
+                     "| Measurement | Result |", "|---|---:|"])
     for name, value in [("Total filesystem repositories", m["repositories"]), ("Fully completed repositories", m["complete"]),
                         ("Incomplete repositories", m["incomplete"]), ("Repositories with a blocked requirement", m["blocked_repositories"]),
                         ("Repositories awaiting verification", m["awaiting_verification"]), ("Total applicable requirements", m["applicable"])]:
