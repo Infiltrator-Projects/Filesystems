@@ -938,16 +938,16 @@
       "repository": "Filesystem-Btrfs",
       "filesystem": "Btrfs",
       "url": "https://github.com/Infiltrator-Projects/Filesystem-Btrfs",
-      "main_sha": "8aa001ccc6404fbcccb12360fe9f4d6b996f78f0",
+      "main_sha": "0c3ee0070345b2a70c7c920a5b242676330e5191",
       "latest_qualified_commit": "a1f0f76c795912bfe87ce622b8de7f4d9582d9db",
       "fully_qualified_repository_commit": null,
       "format_scope": "Single-device supported superblock, chunk and extent profiles",
       "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-Btrfs/blob/8aa001ccc6404fbcccb12360fe9f4d6b996f78f0/MIGRATION_STATUS.md",
       "historical_implementation": "Read, format, extent mapping",
       "common_v2": {
-        "provider_common_commit": "d23a52693fd3212368d327e1c1302e07ae9510ec",
+        "provider_common_commit": "04a9e7c4bcf73475e30c2197a182eae9902e897f",
         "source": "pinned Common source",
-        "canonical_header_blob": "90730b68a53ecf6a6e304c789501f29c17c728c7"
+        "canonical_header_blob": "61cf4f8ba0cbba13defdf55bf22a3fb85a4d74d2"
       },
       "native_requirements": {
         "102": "Reconcile extent backreferences when relocating shared snapshot contents."
@@ -1026,24 +1026,24 @@
       "open_native_area": "RAID profiles and shared CoW backreferences",
       "next_native_work": "Resolve device/chunk stripes, shared extents and snapshots, then order delayed references and CoW tree-root publication.",
       "latest_source_change": {
-        "sha": "892dcfa8b011de19e64b73bbcc41f631c77e4ea0",
-        "description": "Implement native Btrfs Common V2 physical extent maps for validated single-device regular data",
-        "url": "https://github.com/Infiltrator-Projects/Filesystem-Btrfs/commit/892dcfa8b011de19e64b73bbcc41f631c77e4ea0"
+        "sha": "0c3ee0070345b2a70c7c920a5b242676330e5191",
+        "description": "Enumerate native Btrfs snapshots through Common V2",
+        "url": "https://github.com/Infiltrator-Projects/Filesystem-Btrfs/commit/0c3ee0070345b2a70c7c920a5b242676330e5191"
       },
       "published_probe": {
         "format_id": "btrfs",
         "image_bytes": 1073741824
       },
       "hosted_group_masks_at_main": [
-        0,
-        4,
-        515,
+        35,
+        677,
+        31,
+        623,
         1,
         0,
+        1,
         0,
-        31,
-        0,
-        0
+        1
       ],
       "historical_migration_evidence": "https://github.com/Infiltrator-Projects/Filesystem-Btrfs/blob/8aa001ccc6404fbcccb12360fe9f4d6b996f78f0/MIGRATION_STATUS.md",
       "measurement": {
