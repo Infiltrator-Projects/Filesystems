@@ -797,28 +797,28 @@
       "repository": "Filesystem-BFS",
       "filesystem": "BFS",
       "url": "https://github.com/Infiltrator-Projects/Filesystem-BFS",
-      "main_sha": "cc7586ad752567765512c0d6ed53a61c1106bd39",
-      "latest_qualified_commit": "9ba7a3ceaa06fc93b919a49595d3cb6f0527966a",
+      "main_sha": "73c980b59cacec6b017d2612db40e93679c985bb",
+      "latest_qualified_commit": "73c980b59cacec6b017d2612db40e93679c985bb",
       "fully_qualified_repository_commit": null,
-      "format_scope": "SCO/UnixWare BFS with flat root namespace, contiguous inode extents, original foreign reserved padding and the provider redo profile.",
-      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-BFS/blob/cc7586ad752567765512c0d6ed53a61c1106bd39/docs/BFS-TECHNICAL-REFERENCE.md",
+      "format_scope": "Native SCO/UnixWare BFS flat root, contiguous extents, original four-word compaction recovery, opaque foreign padding, no private journal; supported native capacity 128 MiB.",
+      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-BFS/blob/73c980b59cacec6b017d2612db40e93679c985bb/docs/BFS-TECHNICAL-REFERENCE.md",
       "historical_implementation": "Bounded read/write, format and relocation",
       "common_v2": {
-        "provider_common_commit": "04a9e7c4bcf73475e30c2197a182eae9902e897f",
+        "provider_common_commit": "5be5da90488d748a2375b2a850236724e3b4ca76",
         "source": "pinned Common source",
-        "canonical_header_blob": "61cf4f8ba0cbba13defdf55bf22a3fb85a4d74d2"
+        "canonical_header_blob": "a791d2d4b74b88697f18e86546fa14ad1c05b92a"
       },
       "native_requirements": {
         "102": "Update contiguous inode extents on foreign SCO media with cold recovery."
       },
       "status": {
-        "Q": ["101"],
+        "Q": ["01", "02", "03", "04", "05", "06", "07", "09", "10", "101", "11", "13", "15", "17", "18", "19", "21", "22", "25", "26", "27", "30", "42", "43", "44", "46", "47", "48", "49", "51", "52", "53", "54", "55", "59", "60", "63", "64", "65", "66", "67", "68", "69", "70", "72", "76", "79", "81", "83", "84", "90", "94", "95", "96", "98", "99"],
         "M": [],
-        "P": ["94"],
-        "I": ["01", "02", "03", "04", "05", "06", "07", "09", "10", "11", "13", "15", "17", "18", "19", "21", "22", "25", "26", "27", "30", "42", "43", "44", "45", "46", "47", "48", "49", "51", "52", "53", "54", "55", "58", "59", "60", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "97", "98", "99", "102"],
+        "P": [],
+        "I": ["45", "58", "62", "71", "73", "77", "78", "80", "82", "85", "86", "87", "88", "89", "91", "92", "93", "97", "102"],
         "F": [],
         "B": [],
-        "U": ["95", "96", "100"],
+        "U": ["100"],
         "N/A": ["08", "12", "14", "16", "20", "23", "24", "28", "29", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "50", "56", "57", "61", "74", "75"]
       },
       "qualification_evidence": [
@@ -827,6 +827,30 @@
           "sha": "9ba7a3ceaa06fc93b919a49595d3cb6f0527966a",
           "source": "https://github.com/Infiltrator-Projects/Filesystem-BFS/releases/tag/v0.1.2",
           "result": "Downloaded DEB SHA-256 matched GitHub. Production CORE.PROBE rejected the private blank image at both sector sizes. bfs sector=512 result=2 variant=0 reads=1 violations=0 outstanding=0 | bfs sector=4096 result=2 variant=0 reads=1 violations=0 outstanding=0"
+        },
+        {
+          "features": ["01", "02", "03", "04", "05", "06", "07", "09", "10", "11", "13", "15", "17", "18", "19", "21", "22", "25", "26", "27", "30", "42", "43", "44", "65", "66", "67", "68", "70", "72", "76", "79", "81", "84", "90"],
+          "result": "Portable and aggressive builds: 2,000 deterministic model-based operations, two isolated mounts and 512/4096-byte host sectors; native geometry, format/name/label, timestamps, handles and metadata, allocation and byte oracles, six structural corruptions, read-only immutability and read-error checks. Canonical V2 ABI discovery and independent foreign formatter regression passed.",
+          "sha": "73c980b59cacec6b017d2612db40e93679c985bb",
+          "source": "https://github.com/Infiltrator-Projects/Filesystem-BFS/actions/runs/46208595162"
+        },
+        {
+          "features": ["46", "47", "48", "49", "51", "52", "53", "54", "55", "59", "60", "63", "64", "69", "83", "94"],
+          "result": "Exact source regression and qualification: both defrag growth policies, byte verification, 67 ordinary write/flush interruption points, four SCO cursor states and 28 compaction fault points, 116 two-stage growth fault points, full-volume overwrite, capacity/exhaustion/shrink/grow, validated orphan recovery and independent integrity checking. Physical torn-sector recovery and original UnixWare runtime remain unverified.",
+          "sha": "73c980b59cacec6b017d2612db40e93679c985bb",
+          "source": "https://github.com/Infiltrator-Projects/Filesystem-BFS/actions/runs/46208595162"
+        },
+        {
+          "features": ["95", "96"],
+          "result": "Independent bidirectional Linux BFS read/write exchange on both formatter origins; portable, native and AddressSanitizer/UndefinedBehaviorSanitizer gates passed. Original UnixWare runtime is not included.",
+          "sha": "73c980b59cacec6b017d2612db40e93679c985bb",
+          "source": "https://github.com/Infiltrator-Projects/Filesystem-BFS/actions/runs/46208595162"
+        },
+        {
+          "features": ["98", "99"],
+          "result": "Exact-source publication job built the generic amd64 DEB and executed the source-downloading native RUN installer in aggressive build-only mode. Both versioned assets published.",
+          "sha": "73c980b59cacec6b017d2612db40e93679c985bb",
+          "source": "https://github.com/Infiltrator-Projects/Filesystem-BFS/actions/runs/46208595162"
         }
       ],
       "inapplicability": [
@@ -843,9 +867,106 @@
           "sha": "fa635c028025c86aab20ced4fe686346ecc2e112",
           "url": "https://github.com/Infiltrator-Projects/Filesystem-BFS/actions/runs/45949053244",
           "result": "success"
+        },
+        {
+          "name": "Native Common V2 BFS qualification and release",
+          "sha": "73c980b59cacec6b017d2612db40e93679c985bb",
+          "url": "https://github.com/Infiltrator-Projects/Filesystem-BFS/actions/runs/46208595162",
+          "result": "success"
         }
       ],
       "release": {
+        "version": "v1.0.0",
+        "url": "https://github.com/Infiltrator-Projects/Filesystem-BFS/releases/tag/v1.0.0",
+        "tag_commit": "73c980b59cacec6b017d2612db40e93679c985bb",
+        "target": "73c980b59cacec6b017d2612db40e93679c985bb",
+        "tag_target_match": true,
+        "matches_main": true,
+        "deb": {
+          "name": "infiltrator-filesystem-bfs_1.0.0_amd64.deb",
+          "sha256": "c5aa70d1c2caeba54660a90b3a6df9db8b425b3d9b25f25e28b4f47d4ef447f5",
+          "digest_verified": false,
+          "architecture": "amd64",
+          "providers": [
+            "BFS.so"
+          ],
+          "exports": [
+            "infiltrator_filesystem_api_v2"
+          ],
+          "manuals": [
+            "Filesystem-BFS.pdf"
+          ],
+          "qualification": "I"
+        },
+        "run": {
+          "name": "filesystem-bfs-1.0.0-native-installer.run",
+          "sha256": "8679104dc68cde064ab0668d2b139596895ac8f9c3fed00bb8d08f37eac01867",
+          "digest_verified": false,
+          "qualification": "I"
+        },
+        "production_regression": [
+          {
+            "exit": 0,
+            "output": "Exact v1.0.0 qualification and publication workflow passed. Public asset digest and blank-media probe are independently rechecked by the central register workflow.",
+            "fixture": []
+          }
+        ]
+      },
+      "central_publication": {
+        "state": "v1.0.0 index not verified",
+        "package": "infiltrator-filesystem-bfs",
+        "inspected_version": "0.1.2",
+        "index": "https://infiltrator-projects.github.io/Infiltrator-Repository/dists/beta/main/binary-amd64/Packages.gz",
+        "filename": "pool/main/infiltrator-filesystem-bfs_0.1.2_amd64.deb",
+        "previous_state": "exact digest"
+      },
+      "open_native_area": "Implementation complete within accepted native scope; original UnixWare runtime, physical power loss/sector tear, sustained concurrency/fuzzing and actual consumer/BOOT qualification remain separate.",
+      "next_native_work": "No identified native programming deficiency in accepted scope. Separate original UnixWare, physical-device and consumer integration qualification; verify central v1.0.0 package index and public binary independently.",
+      "latest_source_change": {
+        "sha": "73c980b59cacec6b017d2612db40e93679c985bb",
+        "description": "Promote qualified native BFS implementation to stable 1.0.0 and document acceptance",
+        "url": "https://github.com/Infiltrator-Projects/Filesystem-BFS/commit/73c980b59cacec6b017d2612db40e93679c985bb"
+      },
+      "published_probe": {
+        "format_id": "bfs",
+        "image_bytes": 1073741824
+      },
+      "hosted_group_masks_at_main": [
+        63,
+        79,
+        1023,
+        895,
+        0,
+        0,
+        31,
+        1,
+        1
+      ],
+      "historical_migration_evidence": "https://github.com/Infiltrator-Projects/Filesystem-BFS/blob/fa635c028025c86aab20ced4fe686346ecc2e112/MIGRATION_STATUS.md",
+      "measurement": {
+        "counts": {
+          "Q": 56,
+          "M": 0,
+          "P": 0,
+          "I": 19,
+          "F": 0,
+          "B": 0,
+          "U": 1,
+          "N/A": 26
+        },
+        "applicable": 76,
+        "completion_percent": 73.6842
+      },
+      "programming": {
+        "status": "Implementation complete — qualified and released v1.0.0",
+        "sha": "73c980b59cacec6b017d2612db40e93679c985bb",
+        "date": "2026-11-29",
+        "common_sha": "5be5da90488d748a2375b2a850236724e3b4ca76",
+        "scope": "Native BFS operations and original recovery, configurable format, deferred unlink, replacement rename, two-stage growth, incremental allocation accounting and serialized append. Stable source and release verified; original UnixWare runtime, physical endurance and UEFI/consumer execution remain outside completed automated scope.",
+        "release": "https://github.com/Infiltrator-Projects/Filesystem-BFS/releases/tag/v1.0.0",
+        "qualification": "https://github.com/Infiltrator-Projects/Filesystem-BFS/actions/runs/46208595162"
+      },
+      "historical_release_evidence": {
         "version": "v0.1.2",
         "url": "https://github.com/Infiltrator-Projects/Filesystem-BFS/releases/tag/v0.1.2",
         "tag_commit": "9ba7a3ceaa06fc93b919a49595d3cb6f0527966a",
@@ -881,57 +1002,6 @@
             "fixture": []
           }
         ]
-      },
-      "central_publication": {
-        "state": "exact digest",
-        "package": "infiltrator-filesystem-bfs",
-        "inspected_version": "0.1.2",
-        "index": "https://infiltrator-projects.github.io/Infiltrator-Repository/dists/beta/main/binary-amd64/Packages.gz",
-        "filename": "pool/main/infiltrator-filesystem-bfs_0.1.2_amd64.deb"
-      },
-      "open_native_area": "Implementation complete — testing pending.",
-      "next_native_work": "Exercise the pushed provider against foreign media, interruption boundaries, larger host sectors and installer/BOOT paths during the testing phase.",
-      "latest_source_change": {
-        "sha": "cc7586ad752567765512c0d6ed53a61c1106bd39",
-        "description": "Repair exact BFS manual PDF payloads",
-        "url": "https://github.com/Infiltrator-Projects/Filesystem-BFS/commit/cc7586ad752567765512c0d6ed53a61c1106bd39"
-      },
-      "published_probe": {
-        "format_id": "bfs",
-        "image_bytes": 1073741824
-      },
-      "hosted_group_masks_at_main": [
-        63,
-        79,
-        1023,
-        895,
-        0,
-        0,
-        31,
-        1,
-        1
-      ],
-      "historical_migration_evidence": "https://github.com/Infiltrator-Projects/Filesystem-BFS/blob/fa635c028025c86aab20ced4fe686346ecc2e112/MIGRATION_STATUS.md",
-      "measurement": {
-        "counts": {
-          "Q": 1,
-          "M": 0,
-          "P": 1,
-          "I": 71,
-          "F": 0,
-          "B": 0,
-          "U": 3,
-          "N/A": 26
-        },
-        "applicable": 76,
-        "completion_percent": 1.3158
-      },
-      "programming": {
-        "status": "Implementation complete — testing pending",
-        "sha": "cc7586ad752567765512c0d6ed53a61c1106bd39",
-        "date": "2026-11-29",
-        "common_sha": "04a9e7c4bcf73475e30c2197a182eae9902e897f",
-        "scope": "Native foreign and provider-formatted BFS operations, canonical handles and metadata, multi-volume sessions, recoverable mutation, formatting, resizing, allocation, trim and lossless full-volume compaction."
       }
     },
     {
@@ -6446,17 +6516,17 @@
     "awaiting_verification": 45,
     "applicable": 4512,
     "counts": {
-      "Q": 102,
+      "Q": 157,
       "M": 587,
-      "P": 757,
-      "I": 238,
+      "P": 756,
+      "I": 186,
       "F": 0,
       "B": 10,
-      "U": 2818,
+      "U": 2816,
       "N/A": 79
     },
     "repository_completion_percent": 0.0,
-    "feature_completion_percent": 2.2606
+    "feature_completion_percent": 3.4796
   },
   "programming": {
     "active_provider": "Filesystem-Btrfs",

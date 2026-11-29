@@ -78,7 +78,7 @@ def render(data):
     if "programming" in data:
         active = data["programming"]["active_provider"]
         completed = [r for r in data["repositories"]
-                     if r.get("programming", {}).get("status") == "Implementation complete — testing pending"]
+                     if r.get("programming", {}).get("status", "").startswith("Implementation complete —")]
         rows[-2:] = ["## Provider programming", "",
                      f"**{len(completed)} of {m['repositories']} implementations complete.** Active provider: {active}.",
                      "", "| Provider | Programming status | Pushed main commit |", "|---|---|---|"]

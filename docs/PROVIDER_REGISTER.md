@@ -10,7 +10,7 @@ GitHub inventory and release evidence checked 2026-11-29 programming checkpoint.
 
 | Provider | Programming status | Pushed main commit |
 |---|---|---|
-| Filesystem-BFS | Implementation complete — testing pending | [cc7586ad7525](https://github.com/Infiltrator-Projects/Filesystem-BFS/commit/cc7586ad752567765512c0d6ed53a61c1106bd39) |
+| Filesystem-BFS | Implementation complete — qualified and released v1.0.0 | [73c980b59cac](https://github.com/Infiltrator-Projects/Filesystem-BFS/commit/73c980b59cacec6b017d2612db40e93679c985bb) |
 | Filesystem-Swap | Implementation complete — testing pending | [9d3ecd0fc502](https://github.com/Infiltrator-Projects/Filesystem-Swap/commit/9d3ecd0fc5024c2f8138ae47672797c47f448fe4) |
 
 ## Qualification at recorded revisions
@@ -23,16 +23,16 @@ GitHub inventory and release evidence checked 2026-11-29 programming checkpoint.
 | Repositories with a blocked requirement | 2 |
 | Repositories awaiting verification | 45 |
 | Total applicable requirements | 4,512 |
-| Fully qualified requirements | 102 |
+| Fully qualified requirements | 157 |
 | Missing requirements | 587 |
-| Partially implemented requirements | 757 |
-| Implemented, awaiting qualification requirements | 238 |
+| Partially implemented requirements | 756 |
+| Implemented, awaiting qualification requirements | 186 |
 | Failed qualification requirements | 0 |
 | Blocked requirements | 10 |
-| Unverified requirements | 2,818 |
+| Unverified requirements | 2,816 |
 | Inapplicable requirements | 79 |
 | Repository completion | 0.00% |
-| Feature completion | 2.26% |
+| Feature completion | 3.48% |
 
 A repository earns completion when every applicable requirement has qualified. Open questions about applicability remain in the denominator. Blocked and awaiting-verification counts can overlap. The release column describes the independently inspected public assets.
 
@@ -44,7 +44,7 @@ A repository earns completion when every applicable requirement has qualified. O
 | [APFS](https://github.com/Infiltrator-Projects/Filesystem-APFS) | [494f0d16](https://github.com/Infiltrator-Projects/Filesystem-APFS/commit/494f0d16b7ce23f8e08a4d657ad5915bd06ee5b8) | [v1.0.20](https://github.com/Infiltrator-Projects/Filesystem-APFS/releases/tag/v1.0.20) | 1 / 102 | 17 | 14 | 4 | 0 | 0 | 66 | 0 | 0.98% | exact digest |
 | [Bcachefs](https://github.com/Infiltrator-Projects/Filesystem-Bcachefs) | [cd0be317](https://github.com/Infiltrator-Projects/Filesystem-Bcachefs/commit/cd0be31735cbc10d42f6762b12fba04cf41a56ae) | [v0.1.0](https://github.com/Infiltrator-Projects/Filesystem-Bcachefs/releases/tag/v0.1.0) | 4 / 102 | 26 | 6 | 1 | 0 | 0 | 65 | 0 | 3.92% | absent from index |
 | [BeFS](https://github.com/Infiltrator-Projects/Filesystem-BeFS) | [9fa19d20](https://github.com/Infiltrator-Projects/Filesystem-BeFS/commit/9fa19d205178d77ff86d1aa0a0a380974c6f9583) | [v0.1.1](https://github.com/Infiltrator-Projects/Filesystem-BeFS/releases/tag/v0.1.1) | 4 / 102 | 18 | 14 | 2 | 0 | 0 | 64 | 0 | 3.92% | absent from index |
-| [BFS](https://github.com/Infiltrator-Projects/Filesystem-BFS) | [cc7586ad](https://github.com/Infiltrator-Projects/Filesystem-BFS/commit/cc7586ad752567765512c0d6ed53a61c1106bd39) | [v0.1.2](https://github.com/Infiltrator-Projects/Filesystem-BFS/releases/tag/v0.1.2) | 1 / 76 | 0 | 1 | 71 | 0 | 0 | 3 | 26 | 1.32% | exact digest |
+| [BFS](https://github.com/Infiltrator-Projects/Filesystem-BFS) | [73c980b5](https://github.com/Infiltrator-Projects/Filesystem-BFS/commit/73c980b59cacec6b017d2612db40e93679c985bb) | [v1.0.0](https://github.com/Infiltrator-Projects/Filesystem-BFS/releases/tag/v1.0.0) | 56 / 76 | 0 | 0 | 19 | 0 | 0 | 1 | 26 | 73.68% | v1.0.0 index not verified |
 | [Btrfs](https://github.com/Infiltrator-Projects/Filesystem-Btrfs) | [0c3ee007](https://github.com/Infiltrator-Projects/Filesystem-Btrfs/commit/0c3ee0070345b2a70c7c920a5b242676330e5191) | [v1.0.18](https://github.com/Infiltrator-Projects/Filesystem-Btrfs/releases/tag/v1.0.18) | 1 / 102 | 17 | 14 | 4 | 0 | 0 | 66 | 0 | 0.98% | exact digest |
 | [CPM](https://github.com/Infiltrator-Projects/Filesystem-CPM) | [7b18df85](https://github.com/Infiltrator-Projects/Filesystem-CPM/commit/7b18df850b3a90a228458113bea2b688ba7efa0a) | [v0.1.0](https://github.com/Infiltrator-Projects/Filesystem-CPM/releases/tag/v0.1.0) | 3 / 102 | 20 | 11 | 2 | 0 | 0 | 66 | 0 | 2.94% | absent from index |
 | [EFS](https://github.com/Infiltrator-Projects/Filesystem-EFS) | [2dfbc5a3](https://github.com/Infiltrator-Projects/Filesystem-EFS/commit/2dfbc5a336df8d65cb15b34aa7d0a1a7194dbfe2) | [v0.1.16](https://github.com/Infiltrator-Projects/Filesystem-EFS/releases/tag/v0.1.16) | 1 / 102 | 1 | 29 | 4 | 0 | 0 | 67 | 0 | 0.98% | exact digest |
@@ -96,7 +96,7 @@ The feature IDs under each status in the JSON give the full remaining list. An i
 | [APFS](https://github.com/Infiltrator-Projects/Filesystem-APFS/blob/494f0d16b7ce23f8e08a4d657ad5915bd06ee5b8/MIGRATION_STATUS.md) | APFS containers and unencrypted volumes in the supported checkpoint and B-tree layouts | Resolve object identifiers at the selected transaction and snapshot, then implement transactional space-manager and extent updates. |
 | [Bcachefs](https://github.com/Infiltrator-Projects/Filesystem-Bcachefs/blob/cd0be31735cbc10d42f6762b12fba04cf41a56ae/MIGRATION_STATUS.md) | Single-member, checksummed superblocks and clean-section root records | Merge bsets and visible snapshot keys, validate pointers against allocation generations and replay the native journal before mounting. |
 | [BeFS](https://github.com/Infiltrator-Projects/Filesystem-BeFS/blob/9fa19d205178d77ff86d1aa0a0a380974c6f9583/MIGRATION_STATUS.md) | Clean little- and big-endian BeFS allocation groups and B+tree directories | Decode and replay native journal transactions, complete double-indirect mapping and implement crash-safe inode and allocation updates. |
-| [BFS](https://github.com/Infiltrator-Projects/Filesystem-BFS/blob/cc7586ad752567765512c0d6ed53a61c1106bd39/docs/BFS-TECHNICAL-REFERENCE.md) | SCO/UnixWare BFS with flat root namespace, contiguous inode extents, original foreign reserved padding and the provider redo profile. | Exercise the pushed provider against foreign media, interruption boundaries, larger host sectors and installer/BOOT paths during the testing phase. |
+| [BFS](https://github.com/Infiltrator-Projects/Filesystem-BFS/blob/73c980b59cacec6b017d2612db40e93679c985bb/docs/BFS-TECHNICAL-REFERENCE.md) | Native SCO/UnixWare BFS flat root, contiguous extents, original four-word compaction recovery, opaque foreign padding, no private journal; supported native capacity 128 MiB. | No identified native programming deficiency in accepted scope. Separate original UnixWare, physical-device and consumer integration qualification; verify central v1.0.0 package index and public binary independently. |
 | [Btrfs](https://github.com/Infiltrator-Projects/Filesystem-Btrfs/blob/8aa001ccc6404fbcccb12360fe9f4d6b996f78f0/MIGRATION_STATUS.md) | Single-device supported superblock, chunk and extent profiles | Resolve device/chunk stripes, shared extents and snapshots, then order delayed references and CoW tree-root publication. |
 | [CPM](https://github.com/Infiltrator-Projects/Filesystem-CPM/blob/7b18df850b3a90a228458113bea2b688ba7efa0a/MIGRATION_STATUS.md) | CP/M Plus linear 180 KiB PCW180 with explicit disk parameter evidence | Allow authentic externally specified or independently verifiable geometry, implement extent allocation and CP/M user-area mutation. |
 | [EFS](https://github.com/Infiltrator-Projects/Filesystem-EFS/blob/2dfbc5a336df8d65cb15b34aa7d0a1a7194dbfe2/MIGRATION_STATUS.md) | SGI EFS native media and the restricted journalled mutation profile | Remove the private journal prerequisite by implementing recoverable native extent and free-bitmap updates on ordinary SGI EFS media. |
