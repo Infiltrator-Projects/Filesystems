@@ -16,8 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: dos-fat12, guest: dos, repo: FAT12, slug: fat12, variant: 0, shift: 0, revision: c17af7e0c4f8eed3eae82f783b102f6c1310bd21}
-          - {name: dos-fat16, guest: dos, repo: FAT16, slug: fat16, variant: 0, shift: 0, revision: a648bd37a206bdfcdacfdfaf9d6d12623d503e61}
+          - {name: dos-fat12, guest: dos, repo: FAT12, slug: fat12, variant: 12, shift: 0, revision: c17af7e0c4f8eed3eae82f783b102f6c1310bd21}
+          - {name: dos-fat16, guest: dos, repo: FAT16, slug: fat16, variant: 16, shift: 0, revision: a648bd37a206bdfcdacfdfaf9d6d12623d503e61}
           - {name: cpm22, guest: cpm, repo: CPM, slug: cpm, variant: 4, shift: 0, revision: 7977acb49972beb49b0d7089eb798fc2fe31bde2}
           - {name: minix2-v1-z2, guest: minix2, repo: Minix1, slug: minix1, variant: 1, shift: 1, revision: 1c5e8fb8359d659d595934e4a9a295a8da267a5f}
           - {name: minix2-v2-z2, guest: minix2, repo: Minix2, slug: minix2, variant: 2, shift: 1, revision: e7dedf838d69dad0d9b071d900884d08823a93e0}
