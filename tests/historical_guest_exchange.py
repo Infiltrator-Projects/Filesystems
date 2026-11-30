@@ -93,6 +93,10 @@ if kind=="cpm":
     # Isolate the guest: no auxiliary named-pipe helpers or TCP/IP listeners.
     config=z/"cpmsim/srcsim/sim.h"
     config.write_text(re.sub(r"(?m)^#define (PIPES|NETWORKING)\b.*$",r"/* disabled \1 for isolated filesystem test */",config.read_text()))
+    # Upstream file-backed auxiliary fallback uses the old CPU-state name.
+    # This is an emulator I/O build correction only, not a BDOS/disk change.
+    aux=z/"cpmsim/srcsim/simio.c"
+    aux.write_text(aux.read_text().replace("cpu_state = STOPPED;","cpu_state = ST_STOPPED;"))
     subprocess.run(["make","-C",str(z/"cpmsim/srcsim"),"-j2"],check=True)
     disks=z/"cpmsim/disks"
     shutil.copyfile(disks/"library/cpm22-62khd.dsk",disks/"drivea.dsk")
@@ -134,6 +138,11 @@ else:
             files=[x for x in z.namelist() if x.lower().endswith(".img")]
             if len(files)!=1: raise RuntimeError(f"unexpected archive: {files}")
             with z.open(files[0]) as f,boot.open("wb") as b: shutil.copyfileobj(f,b)
+        if kind=="minix2":
+            # MINIX 2 boot code uses legacy IDE/BIOS assumptions. Disable
+            # ACPI and use a small memory configuration.
+            common[common.index("-m")+1]="16"
+            common+=["-no-acpi"]
         image=partition(0x81)
         run_guest(common+["-drive",f"file={boot},format=raw,if=ide,index=0",
             "-drive",f"file={image},format=raw,if=ide,index=1,cache=writethrough","-boot","c"])
