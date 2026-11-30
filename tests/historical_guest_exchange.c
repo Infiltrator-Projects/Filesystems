@@ -33,7 +33,7 @@ int main(int argc,char **argv){
  const IfsFsVolumeOpsV2 *vol=(const void *)ifs_fs_group_v2(api,IFS_FS_GROUP_VOLUME);
  REQUIRE(core&&vol&&core->create&&core->write&&core->stat&&core->read&&vol->format&&vol->check);
  IfsFsHostRuntimeV2 h={.abi_version=2,.structure_bytes=sizeof h,
- .capabilities=IFS_FS_HOST_EXCLUSIVE|IFS_FS_HOST_DURABLE,
+ .capabilities=IFS_FS_HOST_EXCLUSIVE|IFS_FS_HOST_DURABLE|IFS_FS_HOST_LOG,
  .volume_bytes=d.bytes,.logical_sector_bytes=512,.physical_sector_bytes=512,
  .maximum_transfer_bytes=4096,.context=&d,.read_at=disk_read,.write_at=disk_write,
  .flush=disk_flush,.allocate=allocate,.release=release,.log=log_msg};
@@ -41,6 +41,7 @@ int main(int argc,char **argv){
  if(cpm){h.options_format_id=id;h.options_data=diskdef;h.options_bytes=(uint32_t)strlen(diskdef);}
  unsigned char expected[N],got[N];
  for(unsigned i=0;i<N;i++)expected[i]=(unsigned char)((i*73u+(i>>7)*19u)^0xa5u);
+ REQUIRE(ifs_fs_host_v2_valid(&h));
  if(prepare)OK(vol->format(&h,variant,NULL,0));
  void *m=NULL;IfsFsVolumeInfoV2 info={.structure_bytes=sizeof info};OK(core->mount(&h,&m,&info));
  char name[256];IfsFsEntryV2 e={.structure_bytes=sizeof e,.name=name,.name_capacity=sizeof name};
