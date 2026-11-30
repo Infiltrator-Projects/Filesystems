@@ -84,6 +84,7 @@ def run_guest(command, dos=False):
     finally:
         (work/"screen.txt").write_text("\n".join(screen.display))
         child.terminate(force=True);log.close()
+        print("Guest final screen:\n"+"\n".join(screen.display),flush=True)
 
 if kind=="cpm":
     z=work/"z80pack"
@@ -94,7 +95,7 @@ if kind=="cpm":
     shutil.copyfile(disks/"library/cpm22-62khd.dsk",disks/"drivea.dsk")
     shutil.copyfile(volume,disks/"drivei.dsk")
     with (work/"console.log").open("w") as log:
-        child=pexpect.spawn("./cpmsim",cwd=str(z/"cpmsim"),encoding="utf-8",timeout=90)
+        child=pexpect.spawn(str(z/"cpmsim/cpmsim"),cwd=str(z/"cpmsim"),encoding="utf-8",timeout=90)
         child.logfile_read=log
         try:
             child.expect(r"A>")
@@ -104,6 +105,7 @@ if kind=="cpm":
             child.send("BYE\r");child.expect(pexpect.EOF)
         finally:
             child.close(force=True)
+    print((work/"console.log").read_text(errors="replace"),flush=True)
     shutil.copyfile(disks/"drivei.dsk",volume)
 else:
     common=["qemu-system-i386","-machine","pc","-m","32","-display","curses",
