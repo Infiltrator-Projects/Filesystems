@@ -1,0 +1,80 @@
+name: Historical guest filesystem exchange
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/historical-guest-exchange.yml'
+      - 'tests/historical_guest_exchange.*'
+permissions:
+  contents: read
+jobs:
+  guest-exchange:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: dos-fat12, guest: dos, repo: FAT12, slug: fat12, variant: 0, shift: 0, revision: c17af7e0c4f8eed3eae82f783b102f6c1310bd21}
+          - {name: dos-fat16, guest: dos, repo: FAT16, slug: fat16, variant: 0, shift: 0, revision: a648bd37a206bdfcdacfdfaf9d6d12623d503e61}
+          - {name: cpm22, guest: cpm, repo: CPM, slug: cpm, variant: 4, shift: 0, revision: 7977acb49972beb49b0d7089eb798fc2fe31bde2}
+          - {name: minix2-v1-z2, guest: minix2, repo: Minix1, slug: minix1, variant: 1, shift: 1, revision: 1c5e8fb8359d659d595934e4a9a295a8da267a5f}
+          - {name: minix2-v2-z2, guest: minix2, repo: Minix2, slug: minix2, variant: 2, shift: 1, revision: e7dedf838d69dad0d9b071d900884d08823a93e0}
+          - {name: minix2-v2-z4, guest: minix2, repo: Minix2, slug: minix2, variant: 2, shift: 2, revision: e7dedf838d69dad0d9b071d900884d08823a93e0}
+          - {name: minix3-v3-z1, guest: minix3, repo: Minix3, slug: minix3, variant: 3, shift: 0, revision: 36c6132eece2a7bda0338110f47827b36c9a3b51}
+          - {name: minix3-v3-z2, guest: minix3, repo: Minix3, slug: minix3, variant: 3, shift: 1, revision: 36c6132eece2a7bda0338110f47827b36c9a3b51}
+    name: ${{ matrix.name }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Infiltrator-Projects/Libraries
+          ref: 30bc8e5673d41359d55ed397e96f8a686607c965
+          path: ci-common
+      - name: Install test-only emulator dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 qemu-system-gui python3-pexpect python3-pyte
+      - name: Compile public ABI exchange harness
+        run: |
+          mkdir -p build-historical
+          cc -std=c11 -Wall -Wextra -Werror -O2 -I ci-common/include tests/historical_guest_exchange.c -ldl -o build-historical/exchange
+      - name: Verify and extract exact published package
+        env:
+          REPO: ${{ matrix.repo }}
+          REVISION: ${{ matrix.revision }}
+        run: |
+          set -eu
+          repo="Infiltrator-Projects/Filesystem-$REPO"
+          test "$(gh api "repos/$repo/git/ref/tags/v1.0.0" --jq .object.sha)" = "$REVISION"
+          mkdir -p build-historical/package
+          gh release download v1.0.0 -R "$repo" -p '*.deb' -D build-historical/package
+          deb="$(find build-historical/package -name '*.deb' -type f)"
+          test -n "$deb"
+          sha256sum "$deb"
+          dpkg-deb -x "$deb" build-historical/package
+          find build-historical/package -name '*.so'
+      - name: Execute original guest round trip
+        env:
+          GUEST: ${{ matrix.guest }}
+          SLUG: ${{ matrix.slug }}
+          VARIANT: ${{ matrix.variant }}
+          SHIFT: ${{ matrix.shift }}
+        run: |
+          set -eu
+          module="$(find build-historical/package -type f -iname "$SLUG.so")"
+          test -f "$module"
+          mkdir -p build-historical/evidence
+          /usr/bin/python3 tests/historical_guest_exchange.py build-historical/evidence "$GUEST" "$SLUG" "$VARIANT" "$SHIFT" "$module"
+      - name: Preserve guest console evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-${{ matrix.name }}
+          path: |
+            build-historical/evidence/console.log
+            build-historical/evidence/screen.txt
+          if-no-files-found: ignore
