@@ -90,6 +90,9 @@ if kind=="cpm":
     z=work/"z80pack"
     subprocess.run(["git","clone","--quiet","https://github.com/udo-munk/z80pack.git",str(z)],check=True)
     subprocess.run(["git","-C",str(z),"checkout","--quiet","91fd28eb04e675c2127df88ed3f40675e15282e2"],check=True)
+    # Isolate the guest: no auxiliary named-pipe helpers or TCP/IP listeners.
+    config=z/"cpmsim/srcsim/sim.h"
+    config.write_text(re.sub(r"(?m)^#define (PIPES|NETWORKING)\b.*$",r"/* disabled \1 for isolated filesystem test */",config.read_text()))
     subprocess.run(["make","-C",str(z/"cpmsim/srcsim"),"-j2"],check=True)
     disks=z/"cpmsim/disks"
     shutil.copyfile(disks/"library/cpm22-62khd.dsk",disks/"drivea.dsk")
@@ -104,8 +107,8 @@ if kind=="cpm":
             child.send("DIR I:\r");child.expect(r"A>")
             child.send("BYE\r");child.expect(pexpect.EOF)
         finally:
-            child.close(force=True)
-    print((work/"console.log").read_text(errors="replace"),flush=True)
+            child.close(force=True);log.flush()
+            print((work/"console.log").read_text(errors="replace"),flush=True)
     shutil.copyfile(disks/"drivei.dsk",volume)
 else:
     common=["qemu-system-i386","-machine","pc","-m","32","-display","curses",
