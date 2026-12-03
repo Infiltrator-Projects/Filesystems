@@ -6,7 +6,7 @@ GitHub inventory and release evidence checked 2026-12-03 programming checkpoint.
 
 ## Provider programming
 
-**6 of 45 implementations complete.** Active provider: Filesystem-EXT2.
+**7 of 45 implementations complete.** Active provider: Filesystem-EXT3.
 
 | Provider | Programming status | Pushed main commit |
 |---|---|---|
@@ -15,6 +15,7 @@ GitHub inventory and release evidence checked 2026-12-03 programming checkpoint.
 | Filesystem-CPM | Implementation complete — testing pending | [8f591e42ae7b](https://github.com/Infiltrator-Projects/Filesystem-CPM/commit/8f591e42ae7b2728b653060c0f07074f666d936e) |
 | Filesystem-EFS | Implementation complete — testing pending | [12c4e3c8462d](https://github.com/Infiltrator-Projects/Filesystem-EFS/commit/12c4e3c8462dee50307fc696dd64a3b8eaf511f2) |
 | Filesystem-exFAT | Implementation complete — testing pending | [1dc5ebf43efe](https://github.com/Infiltrator-Projects/Filesystem-exFAT/commit/1dc5ebf43efe5730f1f0ea67e2aaa62d8e02b0d9) |
+| Filesystem-EXT2 | Implementation complete — testing pending | [e7fb98ce5966](https://github.com/Infiltrator-Projects/Filesystem-EXT2/commit/e7fb98ce59662c2ce6f33cccd2e583a4b38d5a2e) |
 | Filesystem-Swap | Implementation complete — testing pending | [9d3ecd0fc502](https://github.com/Infiltrator-Projects/Filesystem-Swap/commit/9d3ecd0fc5024c2f8138ae47672797c47f448fe4) |
 
 ## Qualification at recorded revisions
@@ -53,7 +54,7 @@ A repository earns completion when every applicable requirement has qualified. O
 | [CPM](https://github.com/Infiltrator-Projects/Filesystem-CPM) | [8f591e42](https://github.com/Infiltrator-Projects/Filesystem-CPM/commit/8f591e42ae7b2728b653060c0f07074f666d936e) | [v0.1.0](https://github.com/Infiltrator-Projects/Filesystem-CPM/releases/tag/v0.1.0) | 3 / 102 | 20 | 11 | 2 | 0 | 0 | 66 | 0 | 2.94% | absent from index |
 | [EFS](https://github.com/Infiltrator-Projects/Filesystem-EFS) | [12c4e3c8](https://github.com/Infiltrator-Projects/Filesystem-EFS/commit/12c4e3c8462dee50307fc696dd64a3b8eaf511f2) | [v0.1.16](https://github.com/Infiltrator-Projects/Filesystem-EFS/releases/tag/v0.1.16) | 1 / 102 | 1 | 29 | 4 | 0 | 0 | 67 | 0 | 0.98% | exact digest |
 | [exFAT](https://github.com/Infiltrator-Projects/Filesystem-exFAT) | [1dc5ebf4](https://github.com/Infiltrator-Projects/Filesystem-exFAT/commit/1dc5ebf43efe5730f1f0ea67e2aaa62d8e02b0d9) | [v0.1.30](https://github.com/Infiltrator-Projects/Filesystem-exFAT/releases/tag/v0.1.30) | 1 / 102 | 0 | 31 | 4 | 0 | 0 | 66 | 0 | 0.98% | exact digest |
-| [EXT2](https://github.com/Infiltrator-Projects/Filesystem-EXT2) | [ea869119](https://github.com/Infiltrator-Projects/Filesystem-EXT2/commit/ea8691199bcb829c79c9472d20824b8bd7fbdf0d) | [v1.0.24](https://github.com/Infiltrator-Projects/Filesystem-EXT2/releases/tag/v1.0.24) | 1 / 102 | 9 | 21 | 4 | 0 | 0 | 67 | 0 | 0.98% | exact digest |
+| [EXT2](https://github.com/Infiltrator-Projects/Filesystem-EXT2) | [e7fb98ce](https://github.com/Infiltrator-Projects/Filesystem-EXT2/commit/e7fb98ce59662c2ce6f33cccd2e583a4b38d5a2e) | [v1.0.24](https://github.com/Infiltrator-Projects/Filesystem-EXT2/releases/tag/v1.0.24) | 1 / 102 | 9 | 21 | 4 | 0 | 0 | 67 | 0 | 0.98% | exact digest |
 | [EXT3](https://github.com/Infiltrator-Projects/Filesystem-EXT3) | [b0d0475c](https://github.com/Infiltrator-Projects/Filesystem-EXT3/commit/b0d0475c279675ec16b185f6c7d57e989737fac7) | [v1.0.23](https://github.com/Infiltrator-Projects/Filesystem-EXT3/releases/tag/v1.0.23) | 2 / 102 | 9 | 21 | 3 | 0 | 0 | 67 | 0 | 1.96% | exact digest |
 | [EXT4](https://github.com/Infiltrator-Projects/Filesystem-EXT4) | [6911d7b3](https://github.com/Infiltrator-Projects/Filesystem-EXT4/commit/6911d7b33d7864a7882e92e8d8db5461bade449e) | [v1.0.26](https://github.com/Infiltrator-Projects/Filesystem-EXT4/releases/tag/v1.0.26) | 2 / 102 | 16 | 14 | 4 | 0 | 0 | 66 | 0 | 1.96% | exact digest |
 | [F2FS](https://github.com/Infiltrator-Projects/Filesystem-F2FS) | [0ec93927](https://github.com/Infiltrator-Projects/Filesystem-F2FS/commit/0ec939270ca228aa0cfe3d062535c1bd01ef6add) | [v0.1.1](https://github.com/Infiltrator-Projects/Filesystem-F2FS/releases/tag/v0.1.1) | 4 / 102 | 20 | 18 | 2 | 0 | 0 | 58 | 0 | 3.92% | absent from index |

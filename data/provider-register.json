@@ -1565,7 +1565,7 @@
       "repository": "Filesystem-EXT2",
       "filesystem": "EXT2",
       "url": "https://github.com/Infiltrator-Projects/Filesystem-EXT2",
-      "main_sha": "ea8691199bcb829c79c9472d20824b8bd7fbdf0d",
+      "main_sha": "e7fb98ce59662c2ce6f33cccd2e583a4b38d5a2e",
       "latest_qualified_commit": "79198bafea67b275d6e4964b3da3db95c263047e",
       "fully_qualified_repository_commit": null,
       "format_scope": "ext2 superblock and supported revisions and feature masks",
@@ -1692,6 +1692,13 @@
         },
         "applicable": 102,
         "completion_percent": 0.9804
+      },
+      "programming": {
+        "status": "Implementation complete — testing pending",
+        "sha": "e7fb98ce59662c2ce6f33cccd2e583a4b38d5a2e",
+        "date": "2026-12-03",
+        "common_sha": "965e5d191a6f7d078f5d07218dbaabfb00fa1a20",
+        "scope": "Canonical Common V2 EXT2 namespace and handles, conventional formatting, sparse and large-file mutation, native metadata, ownership, permissions, ACL inheritance, extended attributes, special objects, allocation accounting, labels, trim, whole-group resize, consistency recovery, scrub and sparse-aware relocation with durable ordered publication."
       }
     },
     {
@@ -6557,7 +6564,7 @@
     "feature_completion_percent": 3.4796
   },
   "programming": {
-    "active_provider": "Filesystem-EXT2",
+    "active_provider": "Filesystem-EXT3",
     "phase": "Implementation",
     "testing_begins": "After every provider implementation is pushed."
   }
