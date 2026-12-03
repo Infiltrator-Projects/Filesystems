@@ -1,12 +1,12 @@
 # Filesystem implementation and qualification register
 
-GitHub inventory and release evidence checked 2026-11-29 programming checkpoint. Each filesystem has the 100 project requirements, one common release regression and its named native requirements. The JSON records current source, historical evidence, reference media, dependencies and release hashes.
+GitHub inventory and release evidence checked 2026-12-03 programming checkpoint. Each filesystem has the 100 project requirements, one common release regression and its named native requirements. The JSON records current source, historical evidence, reference media, dependencies and release hashes.
 
 [Machine-readable feature register](../data/provider-register.json)
 
 ## Provider programming
 
-**5 of 45 implementations complete.** Active provider: Filesystem-exFAT.
+**6 of 45 implementations complete.** Active provider: Filesystem-EXT2.
 
 | Provider | Programming status | Pushed main commit |
 |---|---|---|
@@ -14,6 +14,7 @@ GitHub inventory and release evidence checked 2026-11-29 programming checkpoint.
 | Filesystem-Btrfs | Implementation complete — testing pending | [e6201a34bbe2](https://github.com/Infiltrator-Projects/Filesystem-Btrfs/commit/e6201a34bbe2d7494610c3d6ad2b4bb26f34068b) |
 | Filesystem-CPM | Implementation complete — testing pending | [8f591e42ae7b](https://github.com/Infiltrator-Projects/Filesystem-CPM/commit/8f591e42ae7b2728b653060c0f07074f666d936e) |
 | Filesystem-EFS | Implementation complete — testing pending | [12c4e3c8462d](https://github.com/Infiltrator-Projects/Filesystem-EFS/commit/12c4e3c8462dee50307fc696dd64a3b8eaf511f2) |
+| Filesystem-exFAT | Implementation complete — testing pending | [1dc5ebf43efe](https://github.com/Infiltrator-Projects/Filesystem-exFAT/commit/1dc5ebf43efe5730f1f0ea67e2aaa62d8e02b0d9) |
 | Filesystem-Swap | Implementation complete — testing pending | [9d3ecd0fc502](https://github.com/Infiltrator-Projects/Filesystem-Swap/commit/9d3ecd0fc5024c2f8138ae47672797c47f448fe4) |
 
 ## Qualification at recorded revisions
@@ -51,7 +52,7 @@ A repository earns completion when every applicable requirement has qualified. O
 | [Btrfs](https://github.com/Infiltrator-Projects/Filesystem-Btrfs) | [e6201a34](https://github.com/Infiltrator-Projects/Filesystem-Btrfs/commit/e6201a34bbe2d7494610c3d6ad2b4bb26f34068b) | [v1.0.18](https://github.com/Infiltrator-Projects/Filesystem-Btrfs/releases/tag/v1.0.18) | 1 / 102 | 17 | 14 | 4 | 0 | 0 | 66 | 0 | 0.98% | exact digest |
 | [CPM](https://github.com/Infiltrator-Projects/Filesystem-CPM) | [8f591e42](https://github.com/Infiltrator-Projects/Filesystem-CPM/commit/8f591e42ae7b2728b653060c0f07074f666d936e) | [v0.1.0](https://github.com/Infiltrator-Projects/Filesystem-CPM/releases/tag/v0.1.0) | 3 / 102 | 20 | 11 | 2 | 0 | 0 | 66 | 0 | 2.94% | absent from index |
 | [EFS](https://github.com/Infiltrator-Projects/Filesystem-EFS) | [12c4e3c8](https://github.com/Infiltrator-Projects/Filesystem-EFS/commit/12c4e3c8462dee50307fc696dd64a3b8eaf511f2) | [v0.1.16](https://github.com/Infiltrator-Projects/Filesystem-EFS/releases/tag/v0.1.16) | 1 / 102 | 1 | 29 | 4 | 0 | 0 | 67 | 0 | 0.98% | exact digest |
-| [exFAT](https://github.com/Infiltrator-Projects/Filesystem-exFAT) | [0a9a5f0d](https://github.com/Infiltrator-Projects/Filesystem-exFAT/commit/0a9a5f0d389932ab243cf1250181e5831c2b703c) | [v0.1.30](https://github.com/Infiltrator-Projects/Filesystem-exFAT/releases/tag/v0.1.30) | 1 / 102 | 0 | 31 | 4 | 0 | 0 | 66 | 0 | 0.98% | exact digest |
+| [exFAT](https://github.com/Infiltrator-Projects/Filesystem-exFAT) | [1dc5ebf4](https://github.com/Infiltrator-Projects/Filesystem-exFAT/commit/1dc5ebf43efe5730f1f0ea67e2aaa62d8e02b0d9) | [v0.1.30](https://github.com/Infiltrator-Projects/Filesystem-exFAT/releases/tag/v0.1.30) | 1 / 102 | 0 | 31 | 4 | 0 | 0 | 66 | 0 | 0.98% | exact digest |
 | [EXT2](https://github.com/Infiltrator-Projects/Filesystem-EXT2) | [ea869119](https://github.com/Infiltrator-Projects/Filesystem-EXT2/commit/ea8691199bcb829c79c9472d20824b8bd7fbdf0d) | [v1.0.24](https://github.com/Infiltrator-Projects/Filesystem-EXT2/releases/tag/v1.0.24) | 1 / 102 | 9 | 21 | 4 | 0 | 0 | 67 | 0 | 0.98% | exact digest |
 | [EXT3](https://github.com/Infiltrator-Projects/Filesystem-EXT3) | [b0d0475c](https://github.com/Infiltrator-Projects/Filesystem-EXT3/commit/b0d0475c279675ec16b185f6c7d57e989737fac7) | [v1.0.23](https://github.com/Infiltrator-Projects/Filesystem-EXT3/releases/tag/v1.0.23) | 2 / 102 | 9 | 21 | 3 | 0 | 0 | 67 | 0 | 1.96% | exact digest |
 | [EXT4](https://github.com/Infiltrator-Projects/Filesystem-EXT4) | [6911d7b3](https://github.com/Infiltrator-Projects/Filesystem-EXT4/commit/6911d7b33d7864a7882e92e8d8db5461bade449e) | [v1.0.26](https://github.com/Infiltrator-Projects/Filesystem-EXT4/releases/tag/v1.0.26) | 2 / 102 | 16 | 14 | 4 | 0 | 0 | 66 | 0 | 1.96% | exact digest |
@@ -103,7 +104,7 @@ The feature IDs under each status in the JSON give the full remaining list. An i
 | [Btrfs](https://github.com/Infiltrator-Projects/Filesystem-Btrfs/blob/e6201a34bbe2d7494610c3d6ad2b4bb26f34068b/MIGRATION_STATUS.md) | Authenticated single- and multi-device Btrfs with native SINGLE, DUP, RAID0, RAID1, RAID1C3, RAID1C4, RAID10, RAID5 and RAID6 chunk profiles | Exercise the pushed provider across foreign multi-device profiles, degraded members, interrupted CoW publication and consumer integration during the testing phase. |
 | [CPM](https://github.com/Infiltrator-Projects/Filesystem-CPM/blob/8f591e42ae7b2728b653060c0f07074f666d936e/MIGRATION_STATUS.md) | CP/M 2.2, CP/M Plus, P2DOS, Z-System and ISX with PCW180/720 and explicit raw diskdefs, skew, offsets, user areas, native dates and password modes | Exercise the pushed provider on original physical CP/M systems, actual UEFI consumers and configured credential/options integration during the testing phase. |
 | [EFS](https://github.com/Infiltrator-Projects/Filesystem-EFS/blob/12c4e3c8462dee50307fc696dd64a3b8eaf511f2/MIGRATION_STATUS.md) | Conventional SGI EFS native media with durable dirty-superblock mutation, allocation reconstruction and backward-compatible legacy provider-journal replay | Exercise the pushed conventional formatter and dirty-volume recovery against original SGI systems, interrupted native mutations and consumer integration during the testing phase. |
-| [exFAT](https://github.com/Infiltrator-Projects/Filesystem-exFAT/blob/0a9a5f0d389932ab243cf1250181e5831c2b703c/docs/exFAT-TECHNICAL-REFERENCE.md) | Microsoft exFAT with FAT chains, contiguous streams and paired boot regions | Qualify nested relocation and independent interrupted repair with both boot copies and verify contiguous/FAT-chained transitions. |
+| [exFAT](https://github.com/Infiltrator-Projects/Filesystem-exFAT/blob/1dc5ebf43efe5730f1f0ea67e2aaa62d8e02b0d9/docs/exFAT-TECHNICAL-REFERENCE.md) | Microsoft exFAT with FAT chains, contiguous streams and paired boot regions | Exercise the pushed provider against original Microsoft implementations, interrupted native mutations, nested relocation, paired boot copies and consumer integration during the testing phase. |
 | [EXT2](https://github.com/Infiltrator-Projects/Filesystem-EXT2/blob/ea8691199bcb829c79c9472d20824b8bd7fbdf0d/MIGRATION_STATUS.md) | ext2 superblock and supported revisions and feature masks | Qualify full indirect-tree growth, nested relocation and interrupted updates on independent images across supported block sizes. |
 | [EXT3](https://github.com/Infiltrator-Projects/Filesystem-EXT3/blob/b0d0475c279675ec16b185f6c7d57e989737fac7/MIGRATION_STATUS.md) | ext3 with supported journal and feature masks | Implement durable JBD-backed mutations, revoke handling and recovery outside the current read and bounded writer profiles. |
 | [EXT4](https://github.com/Infiltrator-Projects/Filesystem-EXT4/blob/6911d7b33d7864a7882e92e8d8db5461bade449e/MIGRATION_STATUS.md) | ext4 ordinary extent-based supported feature profiles | Implement journal-aware allocation and mutation, inline-data/extent variants and checksum-safe relocation with independent verification. |

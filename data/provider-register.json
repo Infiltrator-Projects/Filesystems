@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "as_of": "2026-11-29 programming checkpoint",
+  "as_of": "2026-12-03 programming checkpoint",
   "organisation_inventory": {
     "url": "https://api.github.com/orgs/Infiltrator-Projects/repos",
     "organisation_repositories_observed": 125,
@@ -1423,11 +1423,11 @@
       "repository": "Filesystem-exFAT",
       "filesystem": "exFAT",
       "url": "https://github.com/Infiltrator-Projects/Filesystem-exFAT",
-      "main_sha": "0a9a5f0d389932ab243cf1250181e5831c2b703c",
+      "main_sha": "1dc5ebf43efe5730f1f0ea67e2aaa62d8e02b0d9",
       "latest_qualified_commit": "94d04037fb373fd57bbcd486846243bbde8b67c6",
       "fully_qualified_repository_commit": null,
       "format_scope": "Microsoft exFAT with FAT chains, contiguous streams and paired boot regions",
-      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-exFAT/blob/0a9a5f0d389932ab243cf1250181e5831c2b703c/docs/exFAT-TECHNICAL-REFERENCE.md",
+      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-exFAT/blob/1dc5ebf43efe5730f1f0ea67e2aaa62d8e02b0d9/docs/exFAT-TECHNICAL-REFERENCE.md",
       "historical_implementation": "Read/write, format, bounded relocation and boot-region repair",
       "common_v2": {
         "provider_common_commit": "225e640ebed5351b1481bfbeef1a6144ca5146e7",
@@ -1517,12 +1517,12 @@
         "index": "https://infiltrator-projects.github.io/Infiltrator-Repository/dists/beta/main/binary-amd64/Packages.gz",
         "filename": "pool/main/infiltrator-filesystem-exfat_0.1.30_amd64.deb"
       },
-      "open_native_area": "Allocation bitmap, upcase table and boot-region recovery",
-      "next_native_work": "Qualify nested relocation and independent interrupted repair with both boot copies and verify contiguous/FAT-chained transitions.",
+      "open_native_area": "Implementation complete — testing pending",
+      "next_native_work": "Exercise the pushed provider against original Microsoft implementations, interrupted native mutations, nested relocation, paired boot copies and consumer integration during the testing phase.",
       "latest_source_change": {
-        "sha": "0a9a5f0d389932ab243cf1250181e5831c2b703c",
-        "description": "Implement native exFAT backup boot integrity checks and conservative repair",
-        "url": "https://github.com/Infiltrator-Projects/Filesystem-exFAT/commit/0a9a5f0d389932ab243cf1250181e5831c2b703c"
+        "sha": "1dc5ebf43efe5730f1f0ea67e2aaa62d8e02b0d9",
+        "description": "Record completed conventional native exFAT implementation scope",
+        "url": "https://github.com/Infiltrator-Projects/Filesystem-exFAT/commit/1dc5ebf43efe5730f1f0ea67e2aaa62d8e02b0d9"
       },
       "published_probe": {
         "format_id": "exfat",
@@ -1552,6 +1552,13 @@
         },
         "applicable": 102,
         "completion_percent": 0.9804
+      },
+      "programming": {
+        "status": "Implementation complete — testing pending",
+        "sha": "1dc5ebf43efe5730f1f0ea67e2aaa62d8e02b0d9",
+        "date": "2026-12-03",
+        "common_sha": "225e640ebed5351b1481bfbeef1a6144ca5146e7",
+        "scope": "Canonical Common V2 exFAT namespace, formatting, labels, allocation map, nested whole-file relocation and recovery using conventional native geometry, paired VolumeDirty publication, ordered metadata updates and allocation reconstruction, with backward recovery for legacy tagged provider journals."
       }
     },
     {
@@ -6550,7 +6557,7 @@
     "feature_completion_percent": 3.4796
   },
   "programming": {
-    "active_provider": "Filesystem-exFAT",
+    "active_provider": "Filesystem-EXT2",
     "phase": "Implementation",
     "testing_begins": "After every provider implementation is pushed."
   }
