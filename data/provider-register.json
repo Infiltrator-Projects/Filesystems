@@ -1008,11 +1008,11 @@
       "repository": "Filesystem-Btrfs",
       "filesystem": "Btrfs",
       "url": "https://github.com/Infiltrator-Projects/Filesystem-Btrfs",
-      "main_sha": "0c3ee0070345b2a70c7c920a5b242676330e5191",
+      "main_sha": "e6201a34bbe2d7494610c3d6ad2b4bb26f34068b",
       "latest_qualified_commit": "a1f0f76c795912bfe87ce622b8de7f4d9582d9db",
       "fully_qualified_repository_commit": null,
-      "format_scope": "Single-device supported superblock, chunk and extent profiles",
-      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-Btrfs/blob/8aa001ccc6404fbcccb12360fe9f4d6b996f78f0/MIGRATION_STATUS.md",
+      "format_scope": "Authenticated single- and multi-device Btrfs with native SINGLE, DUP, RAID0, RAID1, RAID1C3, RAID1C4, RAID10, RAID5 and RAID6 chunk profiles",
+      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-Btrfs/blob/e6201a34bbe2d7494610c3d6ad2b4bb26f34068b/MIGRATION_STATUS.md",
       "historical_implementation": "Read, format, extent mapping",
       "common_v2": {
         "provider_common_commit": "04a9e7c4bcf73475e30c2197a182eae9902e897f",
@@ -1093,12 +1093,12 @@
         "index": "https://infiltrator-projects.github.io/Infiltrator-Repository/dists/beta/main/binary-amd64/Packages.gz",
         "filename": "pool/main/infiltrator-filesystem-btrfs_1.0.18_amd64.deb"
       },
-      "open_native_area": "RAID profiles and shared CoW backreferences",
-      "next_native_work": "Resolve device/chunk stripes, shared extents and snapshots, then order delayed references and CoW tree-root publication.",
+      "open_native_area": "Implementation complete — testing pending.",
+      "next_native_work": "Exercise the pushed provider across foreign multi-device profiles, degraded members, interrupted CoW publication and consumer integration during the testing phase.",
       "latest_source_change": {
-        "sha": "0c3ee0070345b2a70c7c920a5b242676330e5191",
-        "description": "Enumerate native Btrfs snapshots through Common V2",
-        "url": "https://github.com/Infiltrator-Projects/Filesystem-Btrfs/commit/0c3ee0070345b2a70c7c920a5b242676330e5191"
+        "sha": "e6201a34bbe2d7494610c3d6ad2b4bb26f34068b",
+        "description": "Record completed native Btrfs implementation scope",
+        "url": "https://github.com/Infiltrator-Projects/Filesystem-Btrfs/commit/e6201a34bbe2d7494610c3d6ad2b4bb26f34068b"
       },
       "published_probe": {
         "format_id": "btrfs",
@@ -1129,6 +1129,13 @@
         },
         "applicable": 102,
         "completion_percent": 0.9804
+      },
+      "programming": {
+        "status": "Implementation complete — testing pending",
+        "sha": "e6201a34bbe2d7494610c3d6ad2b4bb26f34068b",
+        "date": "2026-12-03",
+        "common_sha": "d46f5104c3fb6db685cd779d65eaccab7e17ea9b",
+        "scope": "Canonical Common V2 single- and multi-member Btrfs operations, native mirrored/striped/parity chunk mapping, degraded RAID5/6 recovery, parity writes and scrub, shared CoW backreferences, snapshots, relocation and ordered member-specific root publication."
       }
     },
     {
@@ -6529,7 +6536,7 @@
     "feature_completion_percent": 3.4796
   },
   "programming": {
-    "active_provider": "Filesystem-Btrfs",
+    "active_provider": "Filesystem-CPM",
     "phase": "Implementation",
     "testing_begins": "After every provider implementation is pushed."
   }
