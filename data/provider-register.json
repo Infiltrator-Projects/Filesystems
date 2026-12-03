@@ -1288,11 +1288,11 @@
       "repository": "Filesystem-EFS",
       "filesystem": "EFS",
       "url": "https://github.com/Infiltrator-Projects/Filesystem-EFS",
-      "main_sha": "2dfbc5a336df8d65cb15b34aa7d0a1a7194dbfe2",
+      "main_sha": "12c4e3c8462dee50307fc696dd64a3b8eaf511f2",
       "latest_qualified_commit": "7ec2c75cf643e22fe76a1ad064f9da78b14eeed5",
       "fully_qualified_repository_commit": null,
-      "format_scope": "SGI EFS native media and the restricted journalled mutation profile",
-      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-EFS/blob/2dfbc5a336df8d65cb15b34aa7d0a1a7194dbfe2/MIGRATION_STATUS.md",
+      "format_scope": "Conventional SGI EFS native media with durable dirty-superblock mutation, allocation reconstruction and backward-compatible legacy provider-journal replay",
+      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-EFS/blob/12c4e3c8462dee50307fc696dd64a3b8eaf511f2/MIGRATION_STATUS.md",
       "historical_implementation": "Bounded read/write, format and relocation",
       "common_v2": {
         "provider_common_commit": null,
@@ -1374,12 +1374,12 @@
         "index": "https://infiltrator-projects.github.io/Infiltrator-Repository/dists/beta/main/binary-amd64/Packages.gz",
         "filename": "pool/main/infiltrator-filesystem-efs_0.1.16_amd64.deb"
       },
-      "open_native_area": "Indirect extents and foreign-media mutation",
-      "next_native_work": "Remove the private journal prerequisite by implementing recoverable native extent and free-bitmap updates on ordinary SGI EFS media.",
+      "open_native_area": "Implementation complete — testing pending.",
+      "next_native_work": "Exercise the pushed conventional formatter and dirty-volume recovery against original SGI systems, interrupted native mutations and consumer integration during the testing phase.",
       "latest_source_change": {
-        "sha": "8bfda4176127ba8fba55d793864c216d4a39530e",
-        "description": "Build exact freestanding payload and embed it in the single hosted V2 carrier [skip ci]",
-        "url": "https://github.com/Infiltrator-Projects/Filesystem-EFS/commit/8bfda4176127ba8fba55d793864c216d4a39530e"
+        "sha": "12c4e3c8462dee50307fc696dd64a3b8eaf511f2",
+        "description": "Record completed native SGI EFS scope",
+        "url": "https://github.com/Infiltrator-Projects/Filesystem-EFS/commit/12c4e3c8462dee50307fc696dd64a3b8eaf511f2"
       },
       "published_probe": {
         "format_id": "efs",
@@ -1410,6 +1410,13 @@
         },
         "applicable": 102,
         "completion_percent": 0.9804
+      },
+      "programming": {
+        "status": "Implementation complete — testing pending",
+        "sha": "12c4e3c8462dee50307fc696dd64a3b8eaf511f2",
+        "date": "2026-12-03",
+        "common_sha": "225e640ebed5351b1481bfbeef1a6144ca5146e7",
+        "scope": "Canonical Common V2 SGI EFS operations, conventional native formatting, extent and bitmap mutation, durable dirty-superblock ordering, structural allocation reconstruction, namespace checks, defragmentation and backward-compatible legacy provider-journal replay."
       }
     },
     {
@@ -6543,7 +6550,7 @@
     "feature_completion_percent": 3.4796
   },
   "programming": {
-    "active_provider": "Filesystem-EFS",
+    "active_provider": "Filesystem-exFAT",
     "phase": "Implementation",
     "testing_begins": "After every provider implementation is pushed."
   }
