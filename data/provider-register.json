@@ -1142,11 +1142,11 @@
       "repository": "Filesystem-CPM",
       "filesystem": "CPM",
       "url": "https://github.com/Infiltrator-Projects/Filesystem-CPM",
-      "main_sha": "7b18df850b3a90a228458113bea2b688ba7efa0a",
+      "main_sha": "8f591e42ae7b2728b653060c0f07074f666d936e",
       "latest_qualified_commit": "7b18df850b3a90a228458113bea2b688ba7efa0a",
       "fully_qualified_repository_commit": null,
-      "format_scope": "CP/M Plus linear 180 KiB PCW180 with explicit disk parameter evidence",
-      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-CPM/blob/7b18df850b3a90a228458113bea2b688ba7efa0a/MIGRATION_STATUS.md",
+      "format_scope": "CP/M 2.2, CP/M Plus, P2DOS, Z-System and ISX with PCW180/720 and explicit raw diskdefs, skew, offsets, user areas, native dates and password modes",
+      "scope_evidence": "https://github.com/Infiltrator-Projects/Filesystem-CPM/blob/8f591e42ae7b2728b653060c0f07074f666d936e/MIGRATION_STATUS.md",
       "historical_implementation": "Restricted geometry, read-only",
       "common_v2": {
         "provider_common_commit": "225e640ebed5351b1481bfbeef1a6144ca5146e7",
@@ -1239,12 +1239,12 @@
         "inspected_version": "0.1.0",
         "index": "https://infiltrator-projects.github.io/Infiltrator-Repository/dists/beta/main/binary-amd64/Packages.gz"
       },
-      "open_native_area": "Unmarked media and alternate disk parameter blocks",
-      "next_native_work": "Allow authentic externally specified or independently verifiable geometry, implement extent allocation and CP/M user-area mutation.",
+      "open_native_area": "Implementation complete — testing pending.",
+      "next_native_work": "Exercise the pushed provider on original physical CP/M systems, actual UEFI consumers and configured credential/options integration during the testing phase.",
       "latest_source_change": {
-        "sha": "979c359c8961b581d7188e1f99de05eb3d23c346",
-        "description": "Implement native Common V2 CP/M Plus explicitly marked PCW180 reader",
-        "url": "https://github.com/Infiltrator-Projects/Filesystem-CPM/commit/979c359c8961b581d7188e1f99de05eb3d23c346"
+        "sha": "8f591e42ae7b2728b653060c0f07074f666d936e",
+        "description": "Mandate original operating-system filesystem compatibility",
+        "url": "https://github.com/Infiltrator-Projects/Filesystem-CPM/commit/8f591e42ae7b2728b653060c0f07074f666d936e"
       },
       "published_probe": {
         "format_id": "cpm",
@@ -1275,6 +1275,13 @@
         },
         "applicable": 102,
         "completion_percent": 2.9412
+      },
+      "programming": {
+        "status": "Implementation complete — testing pending",
+        "sha": "8f591e42ae7b2728b653060c0f07074f666d936e",
+        "date": "2026-12-03",
+        "common_sha": "b3d162e023c66893115e55f36827dea578cb3a7a",
+        "scope": "Canonical Common V2 CP/M 2.2, Plus, P2DOS, Z-System and ISX native operations with selectable diskdefs, skew, offsets, user areas, allocation, mutation, metadata, passwords, native dates, formatting, scrub and whole-volume relocation."
       }
     },
     {
@@ -6536,7 +6543,7 @@
     "feature_completion_percent": 3.4796
   },
   "programming": {
-    "active_provider": "Filesystem-CPM",
+    "active_provider": "Filesystem-EFS",
     "phase": "Implementation",
     "testing_begins": "After every provider implementation is pushed."
   }
